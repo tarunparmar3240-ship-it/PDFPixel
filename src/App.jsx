@@ -7,6 +7,7 @@
 // WHEN: Rendered inside BrowserRouter (see main.jsx).
 
 import { Routes, Route } from "react-router-dom";
+import { Analytics } from '@vercel/analytics/react';
 import Layout from "./components/Layout/Layout";
 import Home from "./pages/Home";
 import MergePDF from "./pages/MergePDF";
@@ -27,27 +28,30 @@ import Tools from "./pages/Tools";
 
 function App() {
   return (
-    <Routes>
-      {/* Parent route: Layout wraps every child page (Navbar + Footer). */}
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<AboutUs />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/tools" element={<Tools />} />
-        {/* Tool routes — each reuses ToolPage placeholder until Phase 2. */}
-        <Route path="/merge-pdf" element={<MergePDF />} />
-        <Route path="/split-pdf" element={<SplitPDF />} />
-        <Route path="/rotate-pdf" element={<RotatePDF />} />
-        <Route path="/delete-pages" element={<DeletePages />} />
-        <Route path="/reorder-pages" element={<ReorderPages />} />
-        <Route path="/page-numbers" element={<PageNumbers />} />
-        <Route path="/image-to-pdf" element={<ImageToPDF />} />
-        <Route path="/pdf-to-image" element={<PDFToImage />} />
-        {/* Fallback: any unmatched URL -> 404 */}
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <>
+      <Routes>
+        {/* Parent route: Layout wraps every child page (Navbar + Footer). */}
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/tools" element={<Tools />} />
+          {/* Tool routes */}
+          <Route path="/merge-pdf" element={<MergePDF />} />
+          <Route path="/split-pdf" element={<SplitPDF />} />
+          <Route path="/rotate-pdf" element={<RotatePDF />} />
+          <Route path="/delete-pages" element={<DeletePages />} />
+          <Route path="/reorder-pages" element={<ReorderPages />} />
+          <Route path="/page-numbers" element={<PageNumbers />} />
+          <Route path="/image-to-pdf" element={<ImageToPDF />} />
+          <Route path="/pdf-to-image" element={<PDFToImage />} />
+          {/* Fallback: any unmatched URL -> 404 */}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+      <Analytics />
+    </>
   );
 }
 
