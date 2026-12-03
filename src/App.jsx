@@ -7,7 +7,7 @@
 // WHEN: Rendered inside BrowserRouter (see main.jsx).
 
 import { Routes, Route } from "react-router-dom";
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics } from "@vercel/analytics/react";
 import Layout from "./components/Layout/Layout";
 import Home from "./pages/Home";
 import MergePDF from "./pages/MergePDF";
